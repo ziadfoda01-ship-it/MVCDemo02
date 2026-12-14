@@ -9,11 +9,11 @@ namespace MVCDemo03.Services.Classes
 {
     public class MemberService : IMemberService
     {
-        private readonly IMemberRepository _memberRepository;
+        private readonly IGenericRepository<Member> _memberRepository;
         private readonly IMapper mapper;
         private readonly IMembershipRepository membershipRepo;
 
-        public MemberService(IMemberRepository memberRepository,IMapper mapper,IMembershipRepository membershipRepo)
+        public MemberService(IGenericRepository<Member> memberRepository,IMapper mapper,IMembershipRepository membershipRepo)
         {
            _memberRepository = memberRepository;
             this.mapper = mapper;
@@ -58,7 +58,7 @@ namespace MVCDemo03.Services.Classes
             // Update the member properties
             // => updateMember => member
             mapper.Map(updateMember, member);
-            return await _memberRepository.UpdateAsync(ct) > 0;
+            return await _memberRepository.UpdateAsync(member,ct ) > 0;
 
         }
 

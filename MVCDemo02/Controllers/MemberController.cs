@@ -33,28 +33,30 @@ namespace MVCDemo03.Controllers
                     
             }
             return View(result);
-        } 
+        }
         #endregion
+        #region AddMember
         [HttpGet]
         public IActionResult Create()
         {
             return View();
         }
         [HttpPost]
-        public async Task<IActionResult> Create(CreateMemberViewModel NewMember, CancellationToken ct= default)
+        public async Task<IActionResult> Create(CreateMemberViewModel NewMember, CancellationToken ct = default)
         {
-            if(!ModelState.IsValid)
+            if (!ModelState.IsValid)
                 return View(NewMember);
             var result = await _memberService.AddAsync(NewMember, ct);
-            if (result!= true)
+            if (result != true)
             {
                 ModelState.AddModelError(string.Empty, "Email or Phone already exists");
                 return View(NewMember);
             }
 
             TempData["SuccessMessage"] = "Member created successfully!";
-           return RedirectToAction("Index");
-        }
+            return RedirectToAction("Index");
+        } 
+        #endregion
         #region Update Member 
         [HttpGet]
         public async Task<IActionResult> Edit(int id, CancellationToken ct)

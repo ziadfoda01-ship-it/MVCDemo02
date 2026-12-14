@@ -27,10 +27,13 @@ builder.Services.AddScoped<IMembershipRepository, MembershipRepository>();
 builder.Services.AddScoped<IMemberRepository, MemberRepository>();
 builder.Services.AddScoped<IPlanService , PlanService>();
 builder.Services.AddScoped<IMemberService, MemberService>();
+builder.Services.AddScoped<ITrainerServicess, TrainerServicess>();
+builder.Services.AddScoped<ITrainerRepositories, TrainerRepository>();
 builder.Services.AddAutoMapper(o=>
 {
     o.AddProfile<MappingProfile>();
 });
+builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

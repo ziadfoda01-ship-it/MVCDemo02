@@ -1,4 +1,5 @@
 
+using MVCDemo03.Entities.Enums;
 using System.ComponentModel.DataAnnotations;
 
 namespace MVCDemo03.ViewModels.Trainers

@@ -13,7 +13,6 @@
     <link rel="stylesheet" href="~/lib/bootstrap/bootstrap-icons/font/bootstrap-icons.min.css" />
     <link rel="stylesheet" href="~/css/route.css" />
 </head>
-@await RenderSectionAsync("Scripts", required: false)
 <body>
     <div class="app">
         <aside class="sidebar">
@@ -76,9 +75,29 @@
             &copy; 2026 - MVCDemo03 - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
         </div>
     </footer>
+        <div class="toasts" aria-live="polite">
+            @if (TempData["SuccessMessage"] is string success)
+            {
+                <div class="toast-r">
+                    <i class="bi bi-check-circle-fill"></i>
+                    <span>@success</span>
+                    <button type="button" aria-label="Close">×</button>
+                </div>
+            }
+
+            @if (TempData["ErrorMessage"] is string error)
+            {
+                <div class="toast-r error">
+                    <i class="bi bi-exclamation-circle-fill"></i>
+                    <span>@error</span>
+                    <button type="button" aria-label="Close">×</button>
+                </div>
+            }
+        </div>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
         @await RenderSectionAsync("ValidationScripts", required: false)
+@await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

@@ -1,9 +1,10 @@
 ﻿using MVCDemo03.Entities;
+using MVCDemo03.Repositories.Classes;
 using System.Linq.Expressions;
 
 namespace MVCDemo03.Repositories.Interfeses
 {
-    public interface ITrainerRepositories
+    public interface ITrainerRepositories :IGenericRepository<Trainer>
     {
         Task<IEnumerable<Trainer>> GetTrainerAsync(CancellationToken ct);
         Task<Trainer?> GetTrainerByIdAsync(int id, CancellationToken ct);

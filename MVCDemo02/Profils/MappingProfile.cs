@@ -1,4 +1,6 @@
 ﻿using AutoMapper;
+using GymManagement.ViewModels.Memberships;
+using GymManagement.ViewModels.SessionViewModels;
 using MVCDemo03.Entities;
 using MVCDemo03.ViewModels.Members;
 using MVCDemo03.ViewModels.Trainers;
@@ -11,6 +13,8 @@ namespace MVCDemo03.Profils
         {
             // CreateMap<Member, MemberViewModel>();
             MemberMaping();
+            MembersipeMaping();
+            SessionMaping();
         }
         private void MemberMaping()
         {
@@ -71,7 +75,26 @@ namespace MVCDemo03.Profils
     .ForMember(d => d.Street,
         o => o.MapFrom(s => s.Address.Street));
 
+            
+        }
+        private void MembersipeMaping()
+        {
+            CreateMap<Membership, MembershipViewModel>()
+                .ForMember(m=>m.MemberName , opt=> opt.MapFrom(s=>s.Member.Name))
+                .ForMember(d => d.PlanName, opt => opt.MapFrom(s => s.Plan.Name));
+            CreateMap<MemberSelectListViewModel, Member>();
+            CreateMap<PlanSelectListViewModel, Plan>();
+            CreateMap<Plan, PlanSelectListViewModel>();
+            CreateMap<PlanSelectListViewModel, Plan>();
+            CreateMap<Member, MemberSelectListViewModel>();
 
+        }
+        private void SessionMaping()
+        {
+            CreateMap<Session, SessionViewModel>();
+            CreateMap<CreateSessionViewModel, Session>();
+            CreateMap<Session, UpdateSessionViewModel>();
+            CreateMap<UpdateSessionViewModel, Session>();
         }
     }
 }

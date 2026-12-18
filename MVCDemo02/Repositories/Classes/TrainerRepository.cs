@@ -7,11 +7,11 @@ using System.Linq.Expressions;
 namespace MVCDemo03.Repositories.Classes
 {
     
-    public class TrainerRepository : ITrainerRepositories
+    public class TrainerRepository : GenericRepository<Trainer>, ITrainerRepositories 
     {
         private readonly GymDbContext dbcontext;
 
-        public TrainerRepository(GymDbContext dbcontext)
+        public TrainerRepository(GymDbContext dbcontext ) :base(dbcontext)
                 {
             this.dbcontext = dbcontext;
         }

@@ -2,6 +2,7 @@
 using MVCDemo03.Contexts;
 using MVCDemo03.Entities;
 using MVCDemo03.Repositories.Interfeses;
+using System.Linq.Expressions;
 
 namespace MVCDemo03.Repositories.Classes
 {
@@ -23,6 +24,14 @@ namespace MVCDemo03.Repositories.Classes
         public async Task<bool> CheckAnyAsync(System.Linq.Expressions.Expression<Func<TEntity, bool>> exp, CancellationToken ct = default)
         {
             return await dbContext.Set<TEntity>().AnyAsync(exp, ct);
+        }
+
+        public async Task<int> CountAsync(Expression<Func<TEntity, bool>> exp, CancellationToken ct)
+        {
+            return exp is null ? await dbContext.Set<TEntity>().CountAsync(ct) :
+
+                await dbContext.Set<TEntity>().CountAsync(exp,ct);
+
         }
 
         public async Task<int> DeleteAsync(TEntity entity, CancellationToken ct = default)
@@ -52,19 +61,23 @@ namespace MVCDemo03.Repositories.Classes
             return await SaveAsync(ct);
             
         }
+
+        public async Task<int> UpdatetoAsync(CancellationToken ct = default)
+        {
+            return await SaveAsync(ct);
+        }
+
         private async Task<int> SaveAsync(CancellationToken ct)
         {
           try
             {
             return await dbContext.SaveChangesAsync(ct);
 
-            }catch(Exception ex)
-            {
-                // Handle other exceptions
-                Console.WriteLine($"An unexpected error occurred while saving changes: {ex.Message}");
-                return 0; // or throw a custom exception, or handle it as needed
             }
-            
+            catch (Exception)
+            {
+                throw;
+            }
         }
     }
 }

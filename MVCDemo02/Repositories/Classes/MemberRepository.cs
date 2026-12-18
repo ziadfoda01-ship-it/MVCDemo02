@@ -2,20 +2,23 @@
 using MVCDemo03.Contexts;
 using MVCDemo03.Entities;
 using MVCDemo03.Repositories.Interfeses;
+using System.Linq.Expressions;
 
 namespace MVCDemo03.Repositories.Classes
 {
-    public class MemberRepository : IMemberRepository
+    public class MemberRepository : GenericRepository<Member>, IMemberRepository
     {
-        private readonly GymDbContext _dbContext;
+        private readonly GymDbContext dbContext;
 
-        public MemberRepository(GymDbContext dbContext)
+        public MemberRepository(GymDbContext dbContext): base(dbContext)
         {
-            _dbContext = dbContext;
+            this.dbContext = dbContext;
         }
-        public async Task<IEnumerable<Member>> GetAllAsync(CancellationToken ct = default)
-        {
-            return await _dbContext.Members.AsNoTracking().ToListAsync(ct);
-        }
+
+        
+       
+    
     }
+    
 }
+

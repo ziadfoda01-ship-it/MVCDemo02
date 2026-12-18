@@ -1,14 +1,23 @@
 using Microsoft.AspNetCore.Mvc;
 using MVCDemo03.Models;
+using MVCDemo03.Repositories.Interfeses;
 using System.Diagnostics;
 
 namespace MVCDemo03.Controllers
 {
+    
     public class HomeController : Controller
     {
-        public IActionResult Index()
+        private readonly IAnalyticalServicess analytical;
+
+        public HomeController(IAnalyticalServicess analytical)
+                {
+            this.analytical = analytical;
+        }
+        public async Task<IActionResult> Index(CancellationToken ct)
         {
-            return View();
+            var result = await analytical.analyticsView(ct);
+            return View(result);
         }
 
         public IActionResult Privacy()

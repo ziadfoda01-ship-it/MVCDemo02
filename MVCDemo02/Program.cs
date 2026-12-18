@@ -7,6 +7,7 @@ using MVCDemo03.Repositories.Classes;
 using MVCDemo03.Repositories.Interfeses;
 using MVCDemo03.Services.Classes;
 using MVCDemo03.Services.Interfaces;
+using MVCDemo03.ViewModels.Analytical;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -27,10 +28,17 @@ builder.Services.AddScoped<IMembershipRepository, MembershipRepository>();
 builder.Services.AddScoped<IMemberRepository, MemberRepository>();
 builder.Services.AddScoped<IPlanService , PlanService>();
 builder.Services.AddScoped<IMemberService, MemberService>();
+builder.Services.AddScoped<ITrainerServicess, TrainerServicess>();
+builder.Services.AddScoped<ITrainerRepositories, TrainerRepository>();
 builder.Services.AddAutoMapper(o=>
 {
     o.AddProfile<MappingProfile>();
 });
+builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
+builder.Services.AddScoped<IMembershipServicess, MembershipServicess>();
+builder.Services.AddScoped<ISessionServicess, SessionServices>();
+builder.Services.AddScoped<ISessionRepository, SessionReposirory>();
+builder.Services.AddScoped<IAnalyticalServicess, AnalyticalServisc>();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
